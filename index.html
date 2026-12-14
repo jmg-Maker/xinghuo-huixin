@@ -194,6 +194,102 @@ body.modal-open{overflow:hidden}
 .rel-hint{min-height:2.3rem;font-size:.78rem;line-height:1.5;color:#5A1E1E;text-align:center;padding:.32rem .5rem;margin-top:.35rem;background:rgba(200,160,96,.18);border:1px solid rgba(200,160,96,.35);border-radius:.42rem;opacity:0;transform:translateY(.2rem);transition:opacity .3s ease-out,transform .3s ease-out}
 .rel-hint.show{opacity:1;transform:translateY(0)}
 .rel-hint b{color:#7C1414}
+
+/* ============================================================
+   美化增强层 · 红金国风精致化
+   仅叠加视觉样式，不改动 HTML 结构 / JS 交互 / 内嵌数据
+   ============================================================ */
+:root{
+  --gold-bright:#F6E2B0;
+  --gold-mid:#D8B271;
+  --gold-deep:#8A6636;
+  --paper-cream:#FCF7EA;
+  --font-serif:"STKaiti","KaiTi","楷体","Songti SC","Noto Serif SC",serif;
+}
+
+/* —— 背景氛围：顶部柔光 + 四周暗角，聚焦中央信纸 —— */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%,rgba(214,178,113,.20),transparent 68%),
+    radial-gradient(ellipse 120% 90% at 50% 42%,transparent 42%,rgba(24,4,4,.62) 100%);
+}
+
+/* —— 标题：更立体的金色辉光与描边 —— */
+.main-title{
+  text-shadow:
+    0 1px 0 rgba(0,0,0,.35),
+    0 0 1px rgba(255,240,200,.9),
+    0 0 18px rgba(216,178,113,.55),
+    0 0 38px rgba(216,178,113,.28);
+}
+.sub-title{position:relative;display:inline-block;color:var(--gold-bright);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+/* 标题下方金色菱形分隔 */
+.page-head{position:relative;margin-bottom:1rem}
+.page-head::after{
+  content:"";position:absolute;left:.15rem;bottom:-.55rem;width:7.5rem;height:8px;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--gold),transparent) left center/70% 1px no-repeat,
+    radial-gradient(circle,var(--gold-mid) 1.7px,transparent 2.2px) right 2px center/8px 8px no-repeat;
+  opacity:.85;
+}
+
+/* —— 信纸卡片：多层柔光阴影 + 顶部金线 + 立体描边 —— */
+.card{
+  border-color:var(--gold-mid);
+  box-shadow:0 .4rem 1.4rem rgba(30,6,6,.5),inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.card::before{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:2px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent,var(--gold-mid) 20%,var(--gold-bright) 50%,var(--gold-mid) 80%,transparent);
+  opacity:.9;
+}
+@media(hover:hover){
+  .card:hover{box-shadow:0 .6rem 1.8rem rgba(30,6,6,.55),inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+}
+
+/* —— 先辈头像：active 金色光晕呼吸 —— */
+.hero-chip .avatar{box-shadow:0 0 0 1px rgba(246,226,176,.35),0 2px 8px rgba(0,0,0,.35)}
+.hero-chip.active .avatar{animation:avatarGlow 2.4s ease-in-out infinite}
+@keyframes avatarGlow{
+  0%,100%{box-shadow:0 0 0 1px var(--gold-bright),0 0 6px rgba(216,178,113,.5)}
+  50%{box-shadow:0 0 0 1px var(--gold-bright),0 0 16px rgba(246,226,176,.85)}
+}
+
+/* —— 输入区：更清晰的信纸质感 —— */
+.letter-area{background-color:rgba(252,247,234,.72);box-shadow:inset 0 1px 6px rgba(90,60,30,.1)}
+
+/* —— 火漆按钮：蜡封质感 + 顶部高光 —— */
+.btn-wax{
+  background:radial-gradient(circle at 32% 22%,#C2564C,#8E2020 52%,#540E0E 100%);
+  box-shadow:0 .35rem .9rem rgba(30,6,6,.5),inset 0 1px 2px rgba(255,220,180,.45),inset 0 -2px 6px rgba(0,0,0,.35);
+}
+.btn-wax .wax-icon{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+
+/* —— 金按钮：流光扫过 —— */
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::after{
+  content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);
+  animation:sheen 3.6s ease-in-out infinite;
+}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+
+/* —— 回信引言：引号装饰 —— */
+.quote-line{position:relative}
+.quote-line::before{content:"“";position:absolute;left:-.15rem;top:-.5rem;font-size:2.2rem;line-height:1;color:rgba(200,160,96,.35);pointer-events:none}
+
+/* —— 底部导航：毛玻璃 + active 顶部金条 —— */
+.tabbar{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(94,18,18,.9),rgba(72,12,12,.97))}
+.tab.active{position:relative}
+.tab.active::before{
+  content:"";position:absolute;top:0;left:28%;right:28%;height:2px;pointer-events:none;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);box-shadow:0 0 8px rgba(246,226,176,.7);
+}
+.tab .t-ico{filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+
+/* —— 统一细金滚动条 —— */
+.scroll-box,.bio-scroll,.hero-chip .hero-bio-scroll,.hero-strip{scrollbar-width:thin;scrollbar-color:rgba(200,160,96,.6) rgba(200,160,96,.12)}
 </style>
 </head>
 <body>
